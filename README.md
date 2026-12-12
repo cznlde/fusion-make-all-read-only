@@ -1,29 +1,31 @@
-# Make All Read-Only voor Autodesk Fusion op macOS
+# Make All Read-Only for Autodesk Fusion
 
-## Installeren
+A macOS add-in for **Autodesk Fusion for Personal Use**. Click the lock icon under **Design → Utilities → Read-Only** to make eligible files read-only and free up editable document slots.
 
-1. Pak de ZIP uit. Laat `MakeAllReadOnly.py` en `MakeAllReadOnly.manifest` samen in de map `MakeAllReadOnly`.
-2. Stop een eventueel draaiende oudere versie via **Scripts and Add-Ins → Add-Ins → Stop**. Open in Finder **Ga → Ga naar map** (`⇧⌘G`) en plak:
+## Installation
+
+1. Download `MakeAllReadOnly-macOS.zip` from the [latest release](https://github.com/cznlde/fusion-make-all-read-only/releases/latest) and unzip it.
+2. If an older version is running, stop it in **Scripts and Add-Ins → Add-Ins**.
+3. In Finder, press **Shift–Command–G** and open this folder:
+
    ```text
    ~/Library/Application Support/Autodesk/Autodesk Fusion 360/API/AddIns
    ```
-3. Kopieer de map `MakeAllReadOnly` naar `AddIns`. Als Fusion de map op jouw installatie elders beheert, kies in **Scripts and Add-Ins → Add-Ins** de optie om een add-in toe te voegen en selecteer de uitgepakte map.
-4. Start Fusion opnieuw of kies **Run** bij de add-in. Het manifest zet **Run on Startup** standaard aan. Controleer in het tabblad **Add-Ins** of deze optie is aangevinkt.
-5. Open **Design → Utilities**. Kies het slotpictogram in het eigen paneel **Read-Only**. De bestaande menu-ingang blijft beschikbaar.
 
-[Installatiehandleiding van Autodesk](https://help.autodesk.com/view/fusion360/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FHow-to-install-an-ADD-IN-and-Script-in-Fusion-360.html)
+4. Copy the entire `MakeAllReadOnly` folder into `AddIns`. You can also add the extracted folder from the **Add-Ins** tab in Fusion.
+5. Restart Fusion or select the add-in and click **Run**. **Run on Startup** is enabled by default.
+6. In **Design → Utilities**, click the lock icon in the **Read-Only** panel. The command is also available in the **Add-Ins** menu.
 
-## Gedrag
+[Autodesk's add-in installation guide](https://help.autodesk.com/view/fusion360/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FHow-to-install-an-ADD-IN-and-Script-in-Fusion-360.html)
 
-- Werkt met de lijst **Editable** van Fusion for Personal Use, over de projecten heen die Fusion in die lijst opneemt. De batch verwerkt één bestand tegelijk.
-- Een bestaand document met niet-opgeslagen wijzigingen wordt overgeslagen en blijft open. Een nieuw document dat nog nooit is opgeslagen valt buiten de Editable-lijst.
-- Oorspronkelijk geopende tabbladen blijven open. Bij normale afronding activeert de add-in zo mogelijk het oorspronkelijke tabblad opnieuw.
-- De add-in sluit een door hem geopend tabblad alleen als het document ongewijzigd is, de bestandsstatus Read-Only aangeeft en het bestand uit de Editable-lijst is verdwenen.
-- Als Fusion de status binnen 15 seconden niet bevestigt, breekt de add-in de batch af en blijft het betrokken tabblad open. Het rapport toont de uitkomst per bestand en, indien beschikbaar, het resterende aantal Editable-bestanden.
-- Automatisch laden registreert alleen de knop. De batch start via de knop. Bij afsluiten wordt geen batch gestart.
+## What happens when you click the button
 
-## Verificatie
+- The add-in processes the files in Fusion's **Editable** list one at a time, across the projects represented in that list.
+- Documents with unsaved changes are skipped and left open. New documents that have never been saved are outside the Editable list.
+- Tabs that were already open stay open. The add-in closes only unchanged tabs it opened itself, after Fusion reports the file as read-only and removes it from the Editable list.
+- If Fusion cannot confirm the status within 15 seconds, the batch stops and leaves the affected tab open. The report shows each file's outcome and the remaining editable count when available.
+- The batch runs when you click the button. Startup only registers the toolbar command.
 
-Het interne commando `ActiveDocumentDeactivateCommand` werkte in de eerdere Fusion-consoletest. Autodesk documenteert dit commando niet als publieke API. Deze add-in is lokaal gecontroleerd op Python-syntaxis, manifest, ZIP-structuur en batchgedrag met gesimuleerde Fusion-objecten. Latere tests in Fusion bevestigden dat de batch bestanden Read-Only maakt, zelf geopende tabbladen sluit en documenten met niet-opgeslagen wijzigingen overslaat. Het slotpictogram is zichtbaar in het Add-Ins-menu. De weergave van het eigen werkbalkpaneel in versie 1.2.2 is nog niet in Fusion gecontroleerd.
+## Compatibility and testing
 
-Voor een eerste controle in Fusion kun je drie Editable-testbestanden gebruiken. Laat er één gesloten, open er één zonder wijzigingen en laat bij het derde een wijziging onopgeslagen. Verwacht na een klik twee Read-Only-resultaten en één overgeslagen bestand. Alleen het eerder gesloten bestand hoort automatisch te sluiten.
+The add-in uses Fusion's internal `ActiveDocumentDeactivateCommand`, which Autodesk does not document as a public API. Tests in Fusion confirmed that the batch can make files read-only, close tabs it opened, and skip documents with unsaved changes. The dedicated **Utilities** toolbar panel in v1.2.2 has yet to be verified in Fusion.
