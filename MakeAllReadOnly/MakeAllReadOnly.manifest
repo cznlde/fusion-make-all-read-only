@@ -1,0 +1,12 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "addin",
+  "id": "11ed17f9-dfc8-417d-9f4b-3351c2379aa8",
+  "author": "OpenAI",
+  "description": {
+    "": "Adds Make All Read-Only to Design > Utilities for Fusion Personal Use."
+  },
+  "version": "1.2.2",
+  "runOnStartup": true,
+  "supportedOS": "mac"
+}
